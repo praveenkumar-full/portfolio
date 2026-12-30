@@ -146,7 +146,7 @@ export function Services() {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-slate-400 sm:text-base">
-            Focused engineering across SaaS products, CRM automation, brand websites, and AI-powered APIs.
+            From CRM, ERP, SaaS &amp; HRMS platforms to brand websites, custom apps, and Agentic AI.
           </p>
         </motion.div>
 
@@ -161,6 +161,40 @@ export function Services() {
             />
           ))}
         </div>
+
+        {/* Clean 3-Step Client Process Strip */}
+        <motion.div
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={
+            prefersReduced
+              ? { duration: 0.16 }
+              : { duration: 0.45, delay: 0.12, ease: EASE_OUT }
+          }
+          className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.06] backdrop-blur-md md:grid-cols-3"
+        >
+          {[
+            { step: "01", title: "Scope & Architecture", desc: "Clear goals, screens & milestones" },
+            { step: "02", title: "Build & Weekly Demos", desc: "Fast iterations with live previews" },
+            { step: "03", title: "Launch & Support", desc: "Clean deployment & ongoing care" },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="flex items-center gap-4 bg-[#070a12]/75 px-6 py-4 transition-colors duration-200 hover:bg-[#0c1324]/85"
+            >
+              <span className="font-mono text-xs font-medium text-cyan-400">
+                {item.step}
+              </span>
+              <div>
+                <p className="font-display text-sm font-semibold text-white">
+                  {item.title}
+                </p>
+                <p className="text-xs text-slate-400">{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

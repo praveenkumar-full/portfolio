@@ -6,24 +6,34 @@ import { SocialIcon } from "@/components/ui/SocialIcon";
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
+const PRODUCT_TAGS = [
+  "CRM",
+  "ERP",
+  "SaaS",
+  "HRMS",
+  "Websites",
+  "Apps",
+  "Agentic AI",
+] as const;
+
 const FOCUS_PILLARS = [
   {
     index: "01",
-    label: "SaaS Products",
-    detail: "Multi-tenant systems built to scale",
-    href: "#projects",
+    label: "Business Products",
+    detail: "CRM, ERP, SaaS & HRMS",
+    href: "#services",
   },
   {
     index: "02",
-    label: "CRM Platforms",
-    detail: "WhatsApp workflows & sales pipelines",
+    label: "Websites & Apps",
+    detail: "Brand portals & custom web apps",
     href: "#projects",
   },
   {
     index: "03",
-    label: "Brand Websites",
-    detail: "Custom UI, React & WordPress builds",
-    href: "#projects",
+    label: "Agentic AI",
+    detail: "LLMs, RAG & workflow automation",
+    href: "#skills",
   },
 ] as const;
 
@@ -67,7 +77,7 @@ export function Hero() {
               )}
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            Available for SaaS, CRM &amp; Web Projects · Trichy, India
+            Available for Products, Websites &amp; AI · Trichy, India
           </span>
         </motion.div>
 
@@ -76,10 +86,10 @@ export function Hero() {
           {...enter(0.09)}
           className="mt-8 font-display text-[42px] font-bold leading-[1.03] tracking-[-0.035em] text-white sm:text-6xl lg:text-[74px]"
         >
-          Building SaaS, CRM &amp;
+          Products, Websites &amp;
           <br />
           <span className="bg-gradient-to-r from-cyan-300 via-cyan-400 to-indigo-400 bg-clip-text text-transparent">
-            Modern Web Experiences.
+            Agentic AI Systems.
           </span>
         </motion.h1>
 
@@ -88,12 +98,29 @@ export function Hero() {
           {...enter(0.16)}
           className="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg"
         >
-          {profile.name} — Full Stack &amp; AI Engineer shipping fast, scalable products that convert.
+          {profile.name} — Engineering scalable business software and intelligent workflows that convert.
         </motion.p>
+
+        {/* Clean 7-Domain Capability Strip */}
+        <motion.ul
+          {...enter(0.2)}
+          aria-label="Core product domains"
+          className="mt-6 flex flex-wrap items-center justify-center gap-2"
+        >
+          {PRODUCT_TAGS.map((item) => (
+            <li
+              key={item}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1 font-mono text-[11px] font-medium text-slate-300 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/35 hover:text-white"
+            >
+              <span className="h-1 w-1 rounded-full bg-cyan-400" aria-hidden="true" />
+              {item}
+            </li>
+          ))}
+        </motion.ul>
 
         {/* Primary & Secondary CTAs */}
         <motion.div
-          {...enter(0.23)}
+          {...enter(0.25)}
           className="mt-9 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row"
         >
           <PremiumButton
@@ -114,7 +141,7 @@ export function Hero() {
             href="#contact"
             className="w-full sm:w-auto"
           >
-            Book a Conversation
+            Start a Project
           </PremiumButton>
         </motion.div>
       </div>

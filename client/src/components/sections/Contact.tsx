@@ -7,10 +7,21 @@ import {
   Loader2,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Send,
   XCircle,
 } from "lucide-react";
+
+const PROJECT_TYPES = [
+  "CRM",
+  "ERP",
+  "SaaS",
+  "HRMS",
+  "Website",
+  "App",
+  "Agentic AI",
+] as const;
 import { profile, socials } from "@/data/content";
 import type { ContactForm, ContactStatus } from "@/types";
 import { api } from "@/lib/api";
@@ -153,8 +164,21 @@ export function Contact() {
               Let&apos;s build something remarkable.
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400 sm:text-base">
-              Available for SaaS products, CRM systems, custom websites, and full-stack engineering roles.
+              Available for CRM, ERP, SaaS, HRMS products, websites, custom apps, and Agentic AI builds.
             </p>
+
+            {/* 1-Click WhatsApp Quick Chat */}
+            <a
+              href={`https://wa.me/${profile.phone.replace(/\D/g, "")}?text=${encodeURIComponent(
+                "Hi Praveen, I saw your portfolio and would like to discuss a project."
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="group mt-6 inline-flex items-center gap-2.5 rounded-full border border-emerald-400/30 bg-emerald-400/[0.08] px-4 py-2.5 text-sm font-medium text-emerald-300 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-400/[0.15] hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60"
+            >
+              <MessageCircle size={17} className="transition-transform duration-200 group-hover:scale-110" />
+              <span>Chat directly on WhatsApp</span>
+            </a>
 
             {/* Direct Contact Cards with Copy-to-Clipboard */}
             <address className="mt-8 space-y-3 not-italic">
@@ -266,6 +290,34 @@ export function Contact() {
             }}
             className="space-y-5 rounded-2xl border border-white/[0.08] bg-ink-900/65 p-6 backdrop-blur-xl sm:p-8"
           >
+            {/* Quick Project Type Selector Pills */}
+            <div>
+              <span className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                What are you building?
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {PROJECT_TYPES.map((type) => {
+                  const targetSubject = `Project Inquiry: ${type}`;
+                  const isSelected = form.subject === targetSubject;
+                  return (
+                    <button
+                      key={type}
+                      type="button"
+                      onClick={() => updateField("subject", targetSubject)}
+                      aria-pressed={isSelected}
+                      className={`rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${
+                        isSelected
+                          ? "border-accent/60 bg-accent/15 text-accent"
+                          : "border-white/[0.08] bg-white/[0.03] text-slate-300 hover:border-white/20 hover:text-white"
+                      }`}
+                    >
+                      {type}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label

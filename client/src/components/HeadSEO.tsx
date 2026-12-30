@@ -9,9 +9,9 @@ interface HeadSEOProps {
 }
 
 export function HeadSEO({
-  title = `${profile.name} | SaaS, CRM & Web Developer · Tiruchirappalli`,
-  description = `${profile.name} — Full Stack & AI Developer in Tiruchirappalli, Tamil Nadu building B2B SaaS products, custom CRM platforms (wacrm), modern websites, and Generative AI systems.`,
-  keywords = "Praveen Kumar C, SaaS Developer, CRM Developer, WhatsApp CRM, wacrm, Website Design, WordPress Elementor, Full Stack Developer Tiruchirappalli, AI Developer Tamil Nadu, React, Next.js, FastAPI, Spring Boot, LangChain, LangGraph, Senchola Technology Solutions",
+  title = `${profile.name} | CRM, ERP, SaaS, Web & Agentic AI Engineer`,
+  description = `${profile.name} builds CRM, ERP, SaaS, and HRMS products, modern websites, custom apps, and Agentic AI systems from Tiruchirappalli, Tamil Nadu, India.`,
+  keywords = "Praveen Kumar C, CRM Developer, ERP Developer, SaaS Product Engineer, HRMS Software, Website Design, Custom Apps, Agentic AI Engineer, LangChain, LangGraph, RAG, WhatsApp CRM, wacrm, FastAPI, Spring Boot, React, Next.js, Tiruchirappalli, Tamil Nadu, India",
   canonicalUrl = "https://praveenkumar.dev/",
 }: HeadSEOProps) {
   useEffect(() => {

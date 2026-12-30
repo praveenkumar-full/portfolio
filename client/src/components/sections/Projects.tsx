@@ -32,17 +32,17 @@ const ICONS = {
 
 const CATEGORIES = [
   { id: "all", label: "All" },
-  { id: "saas", label: "SaaS Products" },
+  { id: "saas", label: "SaaS & ERP" },
   { id: "crm", label: "CRM Systems" },
-  { id: "web-design", label: "Website Design" },
-  { id: "ai", label: "AI" },
+  { id: "web-design", label: "Websites" },
+  { id: "ai", label: "Agentic AI" },
 ] as const;
 
 const CATEGORY_LABELS: Record<string, string> = {
-  saas: "SaaS Product",
+  saas: "SaaS / ERP",
   crm: "CRM System",
-  "web-design": "Website Design",
-  ai: "AI & ML",
+  "web-design": "Website",
+  ai: "Agentic AI",
 };
 
 type PreviewKind = NonNullable<Project["preview"]>;

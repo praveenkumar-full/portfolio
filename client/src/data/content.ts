@@ -3,12 +3,12 @@ import type { FAQItem, Project, ServiceItem, Skill, SocialLink, TimelineItem } f
 export const profile = {
   name: "Praveen Kumar C",
   location: "Tiruchirappalli, Tamil Nadu, India",
-  role: "Full Stack & AI Developer",
+  role: "Product, Web & Agentic AI Engineer",
   taglines: [
-    "SaaS Product Engineer",
-    "CRM Platform Architect",
-    "Website Design & UI",
-    "Full Stack & AI Developer",
+    "CRM, ERP & SaaS Engineer",
+    "HRMS & Business App Developer",
+    "High-Craft Website Design",
+    "Agentic AI & Backend Architect",
   ],
   email: "djpraveenkumar5@gmail.com",
   phone: "+91 8903164053",
@@ -17,17 +17,17 @@ export const profile = {
   logo: "/images/logo.png",
   heroImage: "/images/profile-headshot.png",
   about: [
-    "Full Stack & AI Developer at Senchola Technology Solutions in Tiruchirappalli, building multi-tenant SaaS products, custom CRM platforms, and high-converting business websites. I turn complex product specs into fast, reliable software with clean UI and scalable backends.",
-    "Across React, Next.js, Python/FastAPI, Java/Spring Boot, WordPress, and Generative AI workflows, I focus on shipping maintainable systems—from WhatsApp CRM automation to polished brand portals.",
+    "Full Stack & Agentic AI Engineer at Senchola Technology Solutions in Tiruchirappalli, building business software across CRM, ERP, SaaS, HRMS, custom apps, and high-converting websites.",
+    "Across React, Next.js, Python/FastAPI, Java/Spring Boot, WordPress, and LangGraph workflows, I turn complex operational requirements into fast, clean, scalable products.",
   ],
 };
 
 export const coursework = [
-  "B2B SaaS Products",
-  "CRM Engineering",
-  "Website Design & UI",
-  "Generative AI & RAG",
-  "Microservices & APIs",
+  "CRM & ERP Systems",
+  "B2B SaaS & HRMS",
+  "Websites & Apps",
+  "Agentic AI & RAG",
+  "FastAPI & Spring Boot",
   "Cloud & DevOps",
 ];
 
@@ -105,13 +105,13 @@ export const projects: Project[] = [
   },
   {
     id: "nexusforce-saas",
-    title: "NexusForce AI — Multi-Tenant B2B SaaS",
-    tagline: "ACID-safe operations engine with async workers and live radar.",
+    title: "NexusForce AI — Multi-Tenant B2B SaaS & ERP",
+    tagline: "ACID-safe inventory, orders, async workers, and live ops radar.",
     role: "Backend & SaaS Architect",
     category: "saas",
     preview: "saas",
     description:
-      "High-concurrency B2B SaaS platform combining MongoDB ACID transactions, BullMQ/Redis async queues, and a real-time Socket.io operations radar.",
+      "High-concurrency B2B SaaS and ERP operations engine combining MongoDB ACID transactions, BullMQ/Redis async queues, and a real-time Socket.io radar.",
     icon: "cpu",
     tags: ["Node.js", "React", "Redis", "MongoDB", "Docker"],
     deliverables: ["Async Worker Queue", "Live Telemetry Radar", "Rate Limiting"],
@@ -269,36 +269,36 @@ export const projects: Project[] = [
 
 export const services: ServiceItem[] = [
   {
-    id: "saas-engineering",
-    title: "SaaS Product Engineering",
+    id: "saas-erp-hrms",
+    title: "SaaS, ERP & HRMS Platforms",
     description:
-      "End-to-end multi-tenant B2B web products with crisp UI, clean APIs, and production-ready architecture.",
-    tags: ["Multi-Tenant", "React & Next.js", "PostgreSQL"],
+      "Multi-tenant B2B products, inventory and order ERP workflows, and role-based HR/payroll modules engineered to scale cleanly.",
+    tags: ["SaaS & ERP", "HRMS Modules", "Multi-Tenant"],
     icon: "layers",
   },
   {
     id: "crm-platforms",
-    title: "CRM Platforms & Automation",
+    title: "CRM & Workflow Automation",
     description:
-      "Custom business CRMs and WhatsApp shared inboxes featuring Kanban pipelines, webhooks, and workflow automation.",
-    tags: ["WhatsApp API", "Pipelines", "Webhooks"],
+      "Custom business CRMs and WhatsApp shared inboxes with Kanban deal pipelines, broadcasts, and automated webhooks.",
+    tags: ["WhatsApp CRM", "Pipelines", "Webhooks"],
     icon: "cpu",
   },
   {
-    id: "website-design",
-    title: "Website Design & WordPress",
+    id: "websites-apps",
+    title: "Websites & Custom Apps",
     description:
-      "Fast, mobile-first corporate websites and brand portals crafted with custom CSS, Elementor, and modern UI systems.",
-    tags: ["WordPress", "Elementor", "Responsive UI"],
+      "Conversion-focused corporate websites, interactive React/Next.js web apps, and bespoke WordPress portals built for speed.",
+    tags: ["Websites", "React & Next.js", "WordPress"],
     icon: "globe",
   },
   {
-    id: "ai-backend",
-    title: "AI Agents & Backend APIs",
+    id: "agentic-ai-backend",
+    title: "Agentic AI & Backend APIs",
     description:
-      "RAG pipelines, LangChain/LangGraph workflows, and resilient REST microservices built with FastAPI and Spring Boot.",
-    tags: ["RAG & LLMs", "FastAPI", "Spring Boot"],
-    icon: "code",
+      "Autonomous LangGraph agents, RAG knowledge search, and fast REST microservices powered by FastAPI and Spring Boot.",
+    tags: ["Agentic AI", "RAG & LLMs", "FastAPI"],
+    icon: "bot",
   },
 ];
 
@@ -338,27 +338,27 @@ export const education: TimelineItem[] = [
 export const faqs: FAQItem[] = [
   {
     id: "faq-1",
-    question: "What types of projects do you build?",
+    question: "What products and systems do you build?",
     answer:
-      "I focus on three core tracks: multi-tenant SaaS products, custom CRM platforms (including WhatsApp Business CRMs), and polished corporate websites—backed by FastAPI, Spring Boot, or AI automation where needed.",
+      "I engineer CRM, ERP, B2B SaaS, and HRMS platforms, custom web applications, brand websites, and Agentic AI automation—tailored for startups, SMEs, and growing enterprises.",
   },
   {
     id: "faq-2",
-    question: "Which stack do you recommend for startups and SMBs?",
+    question: "Which tech stack do you use for products vs websites?",
     answer:
-      "For custom SaaS and CRMs: React or Next.js on the frontend with FastAPI, Spring Boot, or Node.js and PostgreSQL/MySQL on the backend. For fast, editable brand websites: WordPress, Astra, and Elementor with custom CSS.",
+      "For CRM, ERP, SaaS, HRMS, and apps: React or Next.js on the frontend with FastAPI, Spring Boot, or Node.js and PostgreSQL/MySQL on the backend. For fast, editable brand websites: WordPress, Astra, and Elementor with custom CSS.",
   },
   {
     id: "faq-3",
-    question: "Do you handle AI features like RAG or workflow agents?",
+    question: "How do you integrate Agentic AI into business workflows?",
     answer:
-      "Yes. I build LLM integrations, structured JSON outputs, RAG knowledge search with vector databases, and stateful LangChain/LangGraph agents tailored to real business workflows.",
+      "I build grounded RAG knowledge search, structured tool-calling LLM APIs, and stateful LangChain/LangGraph agents that automate support, lead triage, document processing, and internal ops.",
   },
   {
     id: "faq-4",
-    question: "How can we start a project or role discussion?",
+    question: "How quickly can we start a project or role discussion?",
     answer:
-      "I am open to full-time roles, remote collaborations, and freelance builds. Reach out via email at djpraveenkumar5@gmail.com, call +91 8903164053, or use the contact form below.",
+      "I am available for freelance builds, consulting, and full-time engineering roles. Message me directly on WhatsApp (+91 8903164053), email djpraveenkumar5@gmail.com, or submit the quick inquiry form below.",
   },
 ];
 
