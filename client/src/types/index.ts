@@ -1,9 +1,8 @@
 export interface Skill {
   name: string;
   icon?: string;
-  category: "ai" | "backend" | "frontend" | "database" | "tools" | string;
+  category: "ai" | "backend" | "frontend" | "database" | "tools";
   badge?: string;
-  level?: number;
 }
 
 export interface TimelineItem {
@@ -18,7 +17,7 @@ export interface TimelineItem {
 export interface Project {
   id: string;
   title: string;
-  category: "multi-tenant" | "blockchain" | "ai" | "web-design";
+  category: "saas" | "crm" | "web-design" | "ai";
   description: string;
   icon: "shield" | "flame" | "map" | "globe" | "cpu" | "layers" | "activity";
   tags: string[];
@@ -29,6 +28,10 @@ export interface Project {
     href: string;
   }[];
   featured?: boolean;
+  tagline?: string;
+  role?: string;
+  preview?: "wacrm" | "saas" | "verna" | "trichy" | "custom-crm" | "blockchain" | "disaster";
+  deliverables?: string[];
 }
 
 export interface SocialLink {

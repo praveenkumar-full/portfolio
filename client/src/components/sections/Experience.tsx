@@ -1,239 +1,180 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import {
-  Briefcase,
-  Building2,
-  Calendar,
-  GraduationCap,
-  Sparkles,
-} from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Briefcase, GraduationCap } from "lucide-react";
 import { education, experience } from "@/data/content";
 import type { TimelineItem } from "@/types";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
-import { CornerAccent } from "@/components/ui/CornerAccent";
+
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+
+type TabKey = "experience" | "education";
 
 export function Experience() {
-  const [activeTab, setActiveTab] = useState<"all" | "work" | "education">("all");
+  const [activeTab, setActiveTab] = useState<TabKey>("experience");
+  const shouldReduceMotion = useReducedMotion();
+
+  const items: TimelineItem[] =
+    activeTab === "experience" ? experience : education;
 
   return (
-    <section id="experience" aria-label="Professional Experience and Education Timeline" className="relative py-24 bg-ink-900/60 overflow-hidden">
-      {/* Subtle Background Glow */}
-      <div className="absolute top-1/3 left-1/4 -z-10 h-96 w-96 rounded-full bg-accent/5 blur-[120px] pointer-events-none" aria-hidden="true" />
-
-      <div className="section-container">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Career Journey & Academic Foundation"
-            title="Professional Experience & Education"
-            subtitle="Demonstrated expertise across production software operations, full stack development, and computer science engineering."
-          />
-        </Reveal>
-
-        {/* View Switcher Tabs */}
-        <Reveal delay={0.1}>
-          <div role="tablist" aria-label="Filter career journey timeline" className="mb-14 flex items-center justify-center">
-            <div className="inline-flex rounded-2xl border border-white/10 bg-ink-800/80 p-1.5 backdrop-blur-xl">
-              <button
-                role="tab"
-                aria-selected={activeTab === "all"}
-                onClick={() => setActiveTab("all")}
-                className={`relative rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                  activeTab === "all" ? "text-ink-900 shadow-md shadow-accent/20" : "text-slate-400 hover:text-white"
-                }`}
-              >
-                {activeTab === "all" && (
-                  <motion.div
-                    layoutId="experience-tab-bg"
-                    className="absolute inset-0 rounded-xl bg-accent"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10 flex items-center gap-2">
-                  <Sparkles size={14} /> Full Journey
-                </span>
-              </button>
-
-              <button
-                role="tab"
-                aria-selected={activeTab === "work"}
-                onClick={() => setActiveTab("work")}
-                className={`relative rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                  activeTab === "work" ? "text-ink-900 shadow-md shadow-accent/20" : "text-slate-400 hover:text-white"
-                }`}
-              >
-                {activeTab === "work" && (
-                  <motion.div
-                    layoutId="experience-tab-bg"
-                    className="absolute inset-0 rounded-xl bg-accent"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10 flex items-center gap-2">
-                  <Briefcase size={14} /> Experience ({experience.length})
-                </span>
-              </button>
-
-              <button
-                role="tab"
-                aria-selected={activeTab === "education"}
-                onClick={() => setActiveTab("education")}
-                className={`relative rounded-xl px-5 py-2.5 text-xs sm:text-sm font-semibold transition-all duration-300 ${
-                  activeTab === "education" ? "text-ink-900 shadow-md shadow-accent/20" : "text-slate-400 hover:text-white"
-                }`}
-              >
-                {activeTab === "education" && (
-                  <motion.div
-                    layoutId="experience-tab-bg"
-                    className="absolute inset-0 rounded-xl bg-accent"
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10 flex items-center gap-2">
-                  <GraduationCap size={14} /> Education ({education.length})
-                </span>
-              </button>
-            </div>
+    <section
+      id="experience"
+      aria-label="Experience and Education"
+      className="relative overflow-hidden py-24 sm:py-28"
+    >
+      <div className="section-container max-w-4xl">
+        {/* Heading + Compact Switcher */}
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: shouldReduceMotion ? 0.16 : 0.45, ease: EASE_OUT }}
+          className="mb-12 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end"
+        >
+          <div>
+            <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.26em] text-accent">
+              Background
+            </p>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              Experience &amp; Education.
+            </h2>
           </div>
-        </Reveal>
 
-        {/* Timeline Content */}
-        <div className="grid gap-12 lg:grid-cols-2">
-          {/* Work Experience Column */}
-          {(activeTab === "all" || activeTab === "work") && (
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -20 }}
-              transition={{ duration: 0.4 }}
-              className={activeTab === "work" ? "lg:col-span-2 max-w-4xl mx-auto w-full" : ""}
-            >
-              <div className="mb-8 flex items-center gap-3">
-                <span className="rounded-xl border border-accent/30 bg-accent/10 p-2.5 text-accent">
-                  <Briefcase size={22} />
-                </span>
-                <div>
-                  <h3 className="text-xl font-bold text-white">Work Experience</h3>
-                  <p className="text-xs text-slate-400">Industry roles & software engineering internships</p>
-                </div>
-              </div>
+          <div
+            role="tablist"
+            aria-label="Switch between experience and education"
+            className="inline-flex rounded-2xl border border-white/[0.08] bg-white/[0.025] p-1 backdrop-blur-xl"
+          >
+            {(
+              [
+                { id: "experience", label: "Experience", icon: Briefcase },
+                { id: "education", label: "Education", icon: GraduationCap },
+              ] as const
+            ).map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 sm:text-sm ${
+                    isActive ? "text-ink-950 font-semibold" : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="experience-active-tab"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0.12 }
+                          : { type: "spring", stiffness: 420, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-xl bg-accent shadow-lg shadow-accent/20"
+                    />
+                  )}
+                  <Icon size={14} className="relative z-10" />
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
 
-              <div className="relative border-l-2 border-accent/20 pl-6 sm:pl-8 space-y-10">
-                {experience.map((item, idx) => (
-                  <TimelineCard key={item.id} item={item} index={idx} type="work" />
-                ))}
-              </div>
-            </motion.div>
-          )}
+        {/* Architectural Vertical Hairline Timeline */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: shouldReduceMotion ? 0.14 : 0.28, ease: EASE_OUT }}
+            className="relative ml-2 border-l border-white/[0.12] pl-7 sm:ml-3 sm:pl-10"
+          >
+            <div className="space-y-6">
+              {items.map((item, idx) => {
+                const isPresent = item.period.toLowerCase().includes("present");
 
-          {/* Education Column */}
-          {(activeTab === "all" || activeTab === "education") && (
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 20 }}
-              transition={{ duration: 0.4 }}
-              className={activeTab === "education" ? "lg:col-span-2 max-w-4xl mx-auto w-full" : ""}
-            >
-              <div className="mb-8 flex items-center gap-3">
-                <span className="rounded-xl border border-accent/30 bg-accent/10 p-2.5 text-accent">
-                  <GraduationCap size={22} />
-                </span>
-                <div>
-                  <h3 className="text-xl font-bold text-white">Education</h3>
-                  <p className="text-xs text-slate-400">Academic degree & specialized coursework</p>
-                </div>
-              </div>
+                return (
+                  <motion.article
+                    key={item.id}
+                    initial={
+                      shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }
+                    }
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: "some" }}
+                    transition={{
+                      duration: shouldReduceMotion ? 0.14 : 0.35,
+                      delay: shouldReduceMotion ? 0 : idx * 0.06,
+                      ease: EASE_OUT,
+                    }}
+                    className="group relative"
+                  >
+                    {/* Hairline Node Dot */}
+                    <span
+                      className="absolute -left-[33px] top-6 flex h-2.5 w-2.5 items-center justify-center rounded-full border border-accent bg-ink-950 transition-transform duration-200 group-hover:scale-125 sm:-left-[45px]"
+                      aria-hidden="true"
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          isPresent ? "bg-emerald-400" : "bg-accent"
+                        }`}
+                      />
+                      {isPresent && !shouldReduceMotion && (
+                        <span className="absolute h-4 w-4 animate-ping rounded-full bg-emerald-400/35" />
+                      )}
+                    </span>
 
-              <div className="relative border-l-2 border-accent/20 pl-6 sm:pl-8 space-y-10">
-                {education.map((item, idx) => (
-                  <TimelineCard key={item.id} item={item} index={idx} type="education" />
-                ))}
-              </div>
-            </motion.div>
-          )}
-        </div>
+                    {/* Role Card */}
+                    <div className="rounded-2xl border border-white/[0.08] bg-ink-900/60 p-6 backdrop-blur-xl transition-colors duration-200 hover:border-accent/30 sm:p-7">
+                      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                        <div>
+                          <h3 className="font-display text-lg font-bold tracking-tight text-white transition-colors group-hover:text-accent sm:text-xl">
+                            {item.title}
+                          </h3>
+                          <p className="mt-1 text-sm text-slate-400">
+                            {item.subtitle}
+                          </p>
+                        </div>
+
+                        <div className="flex shrink-0 flex-wrap items-center gap-2">
+                          {isPresent && (
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                              Current
+                            </span>
+                          )}
+                          <span className="rounded-full border border-white/[0.1] bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-slate-300">
+                            {item.period}
+                          </span>
+                        </div>
+                      </div>
+
+                      <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                        {item.description}
+                      </p>
+
+                      {item.tags && item.tags.length > 0 && (
+                        <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-4">
+                          {item.tags.slice(0, 4).map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-md border border-white/[0.06] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10.5px] text-slate-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
-  );
-}
-
-function TimelineCard({
-  item,
-  index,
-}: {
-  item: TimelineItem;
-  index: number;
-  type: "work" | "education";
-}) {
-  const isPresent = item.period.toLowerCase().includes("present");
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="relative group"
-    >
-      {/* Laser Node Dot on Left Vertical Line */}
-      <span className="absolute -left-[31px] sm:-left-[39px] top-1.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-accent/50 bg-ink-900 shadow-md shadow-accent/30 transition-transform duration-300 group-hover:scale-125 group-hover:border-accent" aria-hidden="true">
-        <span className={`h-2.5 w-2.5 rounded-full ${isPresent ? "bg-accent animate-ping" : "bg-accent"}`} />
-      </span>
-
-      {/* Card Content Container */}
-      <div className="glass relative overflow-hidden rounded-2xl border border-white/10 bg-ink-800/80 p-6 sm:p-7 backdrop-blur-xl transition-all duration-300 hover:border-accent/40 hover:shadow-2xl hover:shadow-accent/10">
-        <CornerAccent color="border-accent/30 group-hover:border-accent" />
-        {/* Subtle Top Gradient Bar */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-accent to-transparent opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-
-        {/* Top Header Row */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h4 className="text-lg sm:text-xl font-bold text-white group-hover:text-accent transition-colors flex items-center gap-2">
-              {item.title}
-            </h4>
-            <div className="mt-1 flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-300 font-medium">
-              <span className="flex items-center gap-1.5 text-accent">
-                <Building2 size={14} />
-                {item.subtitle}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {isPresent && (
-              <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Current Role
-              </span>
-            )}
-            <span className="rounded-xl border border-accent/30 bg-accent/10 px-3.5 py-1.5 text-xs font-bold text-accent flex items-center gap-1.5">
-              <Calendar size={13} />
-              {item.period}
-            </span>
-          </div>
-        </div>
-
-        {/* Description */}
-        <p className="mb-5 text-sm leading-relaxed text-slate-300">
-          {item.description}
-        </p>
-
-        {/* Tag Pills */}
-        {item.tags && item.tags.length > 0 && (
-          <ul className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
-            {item.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-lg border border-accent/20 bg-accent/5 px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-accent/50 hover:bg-accent/15"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </motion.article>
   );
 }

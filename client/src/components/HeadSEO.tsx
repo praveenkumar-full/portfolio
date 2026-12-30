@@ -9,18 +9,16 @@ interface HeadSEOProps {
 }
 
 export function HeadSEO({
-  title = `${profile.name} | Full Stack Developer & Generative AI Engineer | Tiruchirappalli, Tamil Nadu`,
-  description = `${profile.name} — Full Stack Developer & Generative AI Engineer at Senchola Technology Solutions in Tiruchirappalli, Tamil Nadu, India. Specializing in Python, FastAPI, Java, Spring Boot, React.js, Next.js, LangChain, LangGraph, RAG, PostgreSQL, and Multi-Tenant SaaS systems.`,
-  keywords = "Praveen Kumar C, Praveen Kumar, Full Stack Developer Tiruchirappalli, Generative AI Engineer India, AI Agent Developer, LangChain, LangGraph, RAG Systems, Python Developer, FastAPI, Java Developer, Spring Boot 3, React Developer, Next.js Developer, Multi-Tenant SaaS Engineer, Senchola Technology Solutions, WhatsApp CRM, wacrm, PostgreSQL, MySQL, Docker, Linux, Tamil Nadu Developer, Software Engineer Portfolio",
+  title = `${profile.name} | SaaS, CRM & Web Developer · Tiruchirappalli`,
+  description = `${profile.name} — Full Stack & AI Developer in Tiruchirappalli, Tamil Nadu building B2B SaaS products, custom CRM platforms (wacrm), modern websites, and Generative AI systems.`,
+  keywords = "Praveen Kumar C, SaaS Developer, CRM Developer, WhatsApp CRM, wacrm, Website Design, WordPress Elementor, Full Stack Developer Tiruchirappalli, AI Developer Tamil Nadu, React, Next.js, FastAPI, Spring Boot, LangChain, LangGraph, Senchola Technology Solutions",
   canonicalUrl = "https://praveenkumar.dev/",
 }: HeadSEOProps) {
   useEffect(() => {
-    // Update Document Title
     document.title = title;
 
-    // Helper to update meta property or name
     const updateMeta = (selector: string, content: string) => {
-      let element = document.querySelector(selector);
+      const element = document.querySelector(selector);
       if (element) {
         element.setAttribute("content", content);
       }
@@ -33,8 +31,7 @@ export function HeadSEO({
     updateMeta("meta[name='twitter:title']", title);
     updateMeta("meta[name='twitter:description']", description);
 
-    // Update Canonical URL
-    let canonical = document.querySelector("link[rel='canonical']");
+    const canonical = document.querySelector("link[rel='canonical']");
     if (canonical) {
       canonical.setAttribute("href", canonicalUrl);
     }

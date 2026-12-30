@@ -1,88 +1,165 @@
-import { motion } from "framer-motion";
-import { Code, Cpu, Globe, Layers, Sparkles } from "lucide-react";
+import { useState, type MouseEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Bot,
+  Code2,
+  Cpu,
+  Globe,
+  Layers,
+  Layout,
+  Sparkles,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
 import { services } from "@/data/content";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
-import { CornerAccent } from "@/components/ui/CornerAccent";
+import type { ServiceItem } from "@/types";
 
-const ICONS = {
-  code: Code,
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  code: Code2,
   layers: Layers,
   cpu: Cpu,
   globe: Globe,
-} as const;
+  workflow: Workflow,
+  bot: Bot,
+  layout: Layout,
+  sparkles: Sparkles,
+};
+
+function ServiceCard({
+  service,
+  index,
+  prefersReduced,
+}: {
+  service: ServiceItem;
+  index: number;
+  prefersReduced: boolean;
+}) {
+  const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
+  const Icon = ICON_MAP[service.icon] ?? Sparkles;
+
+  const handleMove = (e: MouseEvent<HTMLElement>) => {
+    if (prefersReduced) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    setSpot({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      active: true,
+    });
+  };
+
+  return (
+    <motion.article
+      initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={
+        prefersReduced
+          ? { duration: 0.16 }
+          : { duration: 0.45, delay: index * 0.06, ease: EASE_OUT }
+      }
+      whileHover={prefersReduced ? undefined : { y: -4 }}
+      onMouseMove={handleMove}
+      onMouseLeave={() => setSpot((s) => ({ ...s, active: false }))}
+      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1c]/70 p-7 sm:p-8 backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-300 ease-out hover:border-cyan-400/35 hover:bg-[#0c1324]/80 hover:shadow-[0_20px_50px_-24px_rgba(34,211,238,0.22)]"
+    >
+      {/* Dynamic spotlight interior glow */}
+      {!prefersReduced && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: spot.active ? 1 : 0,
+            background: `radial-gradient(360px circle at ${spot.x}px ${spot.y}px, rgba(34, 211, 238, 0.1), rgba(99, 102, 241, 0.04) 45%, transparent 72%)`,
+          }}
+        />
+      )}
+
+      {/* Subtle top hairline accent */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+
+      <div className="relative z-10">
+        <div className="mb-7 flex items-center justify-between">
+          <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-300 transition-all duration-200 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/[0.14]">
+            <Icon size={20} strokeWidth={1.75} />
+          </div>
+          <span className="font-mono text-xs tracking-wider text-slate-500 transition-colors duration-200 group-hover:text-cyan-400">
+            0{index + 1}
+          </span>
+        </div>
+
+        <h3 className="font-display text-xl font-semibold tracking-tight text-white transition-colors duration-200 group-hover:text-cyan-200 sm:text-[22px]">
+          {service.title}
+        </h3>
+        <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-[15px]">
+          {service.description}
+        </p>
+      </div>
+
+      {/* 3 subtle hairline tags */}
+      <div className="relative z-10 mt-7 flex flex-wrap gap-2 border-t border-white/[0.06] pt-5">
+        {service.tags.slice(0, 3).map((tag) => (
+          <span
+            key={tag}
+            className="rounded-full border border-white/[0.08] bg-white/[0.02] px-3 py-1 font-mono text-[11px] text-slate-300 transition-colors duration-200 group-hover:border-white/15 group-hover:text-white"
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+    </motion.article>
+  );
+}
 
 export function Services() {
+  const prefersReduced = useReducedMotion() ?? false;
+
   return (
     <section
       id="services"
-      aria-label="Engineering Capabilities and Services"
-      className="relative py-24 bg-ink-900/60 overflow-hidden"
+      aria-label="Capabilities and Services"
+      className="relative py-24 sm:py-32"
     >
-      {/* Background Glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -z-10 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/5 blur-[120px] pointer-events-none"
-        aria-hidden="true"
-      />
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        {/* Clean Editorial Header */}
+        <motion.div
+          initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={
+            prefersReduced
+              ? { duration: 0.16 }
+              : { duration: 0.45, ease: EASE_OUT }
+          }
+          className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+        >
+          <div>
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.22em] text-cyan-400">
+              Capabilities
+            </p>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              What I Build<span className="text-cyan-400">.</span>
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-slate-400 sm:text-base">
+            Focused engineering across SaaS products, CRM automation, brand websites, and AI-powered APIs.
+          </p>
+        </motion.div>
 
-      <div className="section-container">
-        <Reveal>
-          <SectionHeading
-            eyebrow="What I Do"
-            title="End-to-End Engineering, From Architecture to Shipped Product"
-            subtitle="Specializing in Generative AI architectures, autonomous AI agents, enterprise B2B SaaS, and high-concurrency production web systems."
-          />
-        </Reveal>
-
-        {/* Bento Grid */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {services.map((service, index) => {
-            const IconComponent =
-              ICONS[service.icon as keyof typeof ICONS] ?? Sparkles;
-
-            return (
-              <motion.article
-                key={service.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -6 }}
-                className="group relative glass rounded-2xl p-8 transition-all duration-300 hover:border-accent/40 hover:shadow-2xl hover:shadow-accent/5"
-              >
-                <CornerAccent color="border-accent/30 group-hover:border-accent" />
-
-                {/* Service Header */}
-                <div className="mb-6 flex items-center justify-between">
-                  <span className="rounded-xl bg-accent/10 p-3 text-accent group-hover:bg-accent/20 transition-colors">
-                    <IconComponent size={28} />
-                  </span>
-                  <span className="font-geist-mono text-xs text-slate-400 group-hover:text-accent transition-colors">
-                    0{index + 1}
-                  </span>
-                </div>
-
-                <h3 className="mb-3 text-xl font-bold text-white group-hover:text-accent transition-colors">
-                  {service.title}
-                </h3>
-                <p className="mb-6 text-sm text-slate-300 leading-relaxed">
-                  {service.description}
-                </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2">
-                  {service.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-lg border border-white/5 bg-ink-900/60 px-3 py-1 font-geist-mono text-xs text-slate-300 group-hover:border-accent/20 group-hover:text-white transition-all"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
-            );
-          })}
+        {/* Crisp 2x2 Bento Grid */}
+        <div className="grid gap-5 md:grid-cols-2">
+          {services.slice(0, 4).map((service, index) => (
+            <ServiceCard
+              key={service.id}
+              service={service}
+              index={index}
+              prefersReduced={prefersReduced}
+            />
+          ))}
         </div>
       </div>
     </section>

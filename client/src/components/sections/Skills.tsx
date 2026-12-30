@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Cpu,
   Database,
@@ -8,56 +8,61 @@ import {
   Terminal,
 } from "lucide-react";
 import { skills } from "@/data/content";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Reveal } from "@/components/ui/Reveal";
 import { TechIcon } from "@/components/ui/TechIcon";
-import { CornerAccent } from "@/components/ui/CornerAccent";
+
+const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 const DOMAINS = [
   {
-    key: "ai",
-    label: "Artificial Intelligence & Generative AI",
-    shortLabel: "AI & GenAI",
-    icon: Sparkles,
-    badge: "LLMs, Agents & RAG",
-    desc: "Autonomous AI agents, LangChain, LangGraph stateful multi-agent workflows, Retrieval-Augmented Generation (RAG), vector database search, prompt engineering, structured outputs, and tool calling.",
+    key: "frontend",
+    label: "Frontend & Web",
+    subtitle: "Responsive interfaces, design systems & custom WordPress portals.",
+    icon: Layout,
+    spanClass: "lg:col-span-12",
+    gridClass: "grid-cols-2 sm:grid-cols-4 lg:grid-cols-8",
   },
   {
     key: "backend",
-    label: "Backend Engineering & APIs",
-    shortLabel: "Backend & APIs",
+    label: "Backend & APIs",
+    subtitle: "High-concurrency microservices, REST APIs & async workflows.",
     icon: Cpu,
-    badge: "Microservices & Runtimes",
-    desc: "High-concurrency microservices, async RESTful backends, and cloud API integrations built with Python (FastAPI), Java (Spring Boot 3), and Node.js (Express).",
+    spanClass: "lg:col-span-6",
+    gridClass: "grid-cols-2 sm:grid-cols-3",
   },
   {
-    key: "frontend",
-    label: "Frontend & Web Engineering",
-    shortLabel: "Frontend & Web",
-    icon: Layout,
-    badge: "Client Interfaces & CMS",
-    desc: "Modern responsive web applications, interactive dashboards, and corporate portals engineered with React.js, Next.js, TypeScript, Tailwind CSS, and WordPress/Elementor.",
+    key: "ai",
+    label: "AI & Agents",
+    subtitle: "LLM pipelines, stateful agent graphs & semantic retrieval.",
+    icon: Sparkles,
+    spanClass: "lg:col-span-6",
+    gridClass: "grid-cols-2 sm:grid-cols-3",
   },
   {
     key: "database",
-    label: "Databases & Data Storage",
-    shortLabel: "Databases & Storage",
+    label: "Databases",
+    subtitle: "Relational integrity, caching & vector embedding stores.",
     icon: Database,
-    badge: "Relational, Vector & Cache",
-    desc: "Enterprise data persistence, relational indexing, ACID compliance, and low-latency caching using PostgreSQL, MySQL, Vector Databases, MongoDB, and Redis.",
+    spanClass: "lg:col-span-6",
+    gridClass: "grid-cols-2 sm:grid-cols-3",
   },
   {
     key: "tools",
-    label: "Tools, DevOps & Cloud Technologies",
-    shortLabel: "Tools & DevOps",
+    label: "Tools & Cloud",
+    subtitle: "Containerized delivery, Linux ops & edge deployments.",
     icon: Terminal,
-    badge: "Deployment & CI/CD",
-    desc: "Containerized deployment pipelines, Linux server administration, version control, API testing, and edge hosting with Docker, Linux, Git/GitHub, Postman, and Vercel.",
+    spanClass: "lg:col-span-6",
+    gridClass: "grid-cols-2 sm:grid-cols-3",
   },
 ] as const;
 
+const FILTER_TABS = [
+  { key: "all", label: "All" },
+  ...DOMAINS.map((d) => ({ key: d.key, label: d.label })),
+];
+
 export function Skills() {
   const [activeDomain, setActiveDomain] = useState<string>("all");
+  const shouldReduceMotion = useReducedMotion();
 
   const visibleDomains =
     activeDomain === "all"
@@ -67,138 +72,151 @@ export function Skills() {
   return (
     <section
       id="skills"
-      aria-label="Technical Skills and AI Competencies"
-      className="relative bg-ink-800/40 py-24"
+      aria-label="Technical Stack & Tools"
+      className="relative overflow-hidden py-24 sm:py-28"
     >
-      <div
-        className="absolute inset-0 -z-10 bg-grid-fade bg-[size:48px_48px]"
-        aria-hidden="true"
-      />
       <div className="section-container">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Technical Stack & Expertise"
-            title="Generative AI, Backend, Frontend, Databases & Cloud Tools"
-            subtitle="Categorized engineering toolkit spanning autonomous AI agent architecture, scalable REST microservices, responsive web portals, and enterprise multi-tenant databases."
-          />
-        </Reveal>
+        {/* Clean Header */}
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: shouldReduceMotion ? 0.16 : 0.45, ease: EASE_OUT }}
+          className="mb-10 max-w-2xl"
+        >
+          <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.26em] text-accent">
+            Tech Stack
+          </p>
+          <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            Tools built for production.
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-400 sm:text-base">
+            A focused toolkit spanning modern web interfaces, scalable APIs, AI systems, and cloud infrastructure.
+          </p>
+        </motion.div>
 
-        {/* Domain Navigation Tabs */}
-        <div className="mb-12 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-          <button
-            onClick={() => setActiveDomain("all")}
-            className={`rounded-full px-4 py-2 text-xs font-semibold tracking-wide transition-all duration-200 ${
-              activeDomain === "all"
-                ? "bg-accent text-ink-900 shadow-lg shadow-accent/25 ring-2 ring-accent"
-                : "border border-white/10 bg-ink-900/70 text-slate-300 hover:border-accent/40 hover:text-white"
-            }`}
-          >
-            All Domains ({skills.length}+ Tech)
-          </button>
-          {DOMAINS.map((domain) => {
-            const Icon = domain.icon;
-            const count = skills.filter((s) => s.category === domain.key).length;
-            const isActive = activeDomain === domain.key;
+        {/* Spring Filter Tabs */}
+        <div
+          role="tablist"
+          aria-label="Filter technologies by category"
+          className="mb-10 flex flex-wrap items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-1.5 backdrop-blur-xl sm:inline-flex"
+        >
+          {FILTER_TABS.map((tab) => {
+            const isActive = activeDomain === tab.key;
             return (
               <button
-                key={domain.key}
-                onClick={() => setActiveDomain(domain.key)}
-                className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
-                  isActive
-                    ? "bg-accent text-ink-900 font-semibold shadow-lg shadow-accent/25 ring-2 ring-accent"
-                    : "border border-white/10 bg-ink-900/70 text-slate-300 hover:border-accent/40 hover:text-white"
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveDomain(tab.key)}
+                className={`relative rounded-xl px-3.5 py-2 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 sm:text-sm ${
+                  isActive ? "text-ink-950 font-semibold" : "text-slate-400 hover:text-white"
                 }`}
               >
-                <Icon size={14} className={isActive ? "text-ink-900" : "text-accent"} />
-                <span>{domain.shortLabel}</span>
-                <span
-                  className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
-                    isActive
-                      ? "bg-ink-900/20 text-ink-900"
-                      : "bg-white/5 text-slate-400"
-                  }`}
-                >
-                  {count}
-                </span>
+                {isActive && (
+                  <motion.span
+                    layoutId="skills-active-tab"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0.12 }
+                        : { type: "spring", stiffness: 420, damping: 32 }
+                    }
+                    className="absolute inset-0 rounded-xl bg-accent shadow-lg shadow-accent/20"
+                  />
+                )}
+                <span className="relative z-10 whitespace-nowrap">{tab.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Individual Domain Containers (Thani Thaniya) */}
-        <div className="space-y-10">
+        {/* Clean Airy Bento Panels */}
+        <motion.div
+          layout={!shouldReduceMotion}
+          className="grid gap-5 lg:grid-cols-12"
+        >
           <AnimatePresence mode="popLayout">
             {visibleDomains.map((domain, di) => {
               const Icon = domain.icon;
               const domainSkills = skills.filter((s) => s.category === domain.key);
+              const isSingle = activeDomain !== "all";
+
               return (
                 <motion.article
                   key={domain.key}
-                  layout
-                  initial={{ opacity: 0, y: 20 }}
+                  layout={!shouldReduceMotion}
+                  initial={
+                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }
+                  }
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.35, delay: di * 0.05 }}
-                  className="group relative glass rounded-2xl p-6 sm:p-8 transition-all duration-300 hover:border-accent/40 hover:shadow-2xl hover:shadow-accent/5"
-                  itemScope
-                  itemType="https://schema.org/ItemList"
+                  exit={
+                    shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }
+                  }
+                  transition={{
+                    duration: shouldReduceMotion ? 0.15 : 0.35,
+                    delay: shouldReduceMotion ? 0 : di * 0.04,
+                    ease: EASE_OUT,
+                  }}
+                  className={`${
+                    isSingle ? "lg:col-span-12" : domain.spanClass
+                  } rounded-2xl border border-white/[0.08] bg-ink-900/60 p-6 backdrop-blur-xl transition-colors duration-300 hover:border-white/[0.15] sm:p-7`}
                 >
-                  <CornerAccent color="border-accent/30 group-hover:border-accent" />
-
-                  {/* Domain Header */}
-                  <div className="mb-6 flex flex-col gap-4 border-b border-white/5 pb-5 md:flex-row md:items-center md:justify-between">
-                    <div className="flex items-start gap-3.5">
-                      <span className="mt-0.5 rounded-xl bg-accent/10 p-3 text-accent shadow-inner">
-                        <Icon size={24} />
+                  {/* Panel Header */}
+                  <div className="mb-6 flex items-start justify-between gap-4 border-b border-white/[0.06] pb-4">
+                    <div className="flex items-start gap-3">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-accent/[0.08] text-accent">
+                        <Icon size={18} />
                       </span>
                       <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3
-                            itemProp="name"
-                            className="text-lg sm:text-xl font-bold text-white tracking-tight"
-                          >
-                            {domain.label}
-                          </h3>
-                          <span className="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-0.5 text-[10px] font-semibold text-accent uppercase tracking-wider">
-                            {domain.badge}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
-                          {domain.desc}
+                        <h3 className="font-display text-lg font-bold tracking-tight text-white">
+                          {domain.label}
+                        </h3>
+                        <p className="mt-0.5 text-xs text-slate-400 sm:text-sm">
+                          {domain.subtitle}
                         </p>
                       </div>
                     </div>
-                    <span className="self-start md:self-center shrink-0 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-slate-300">
-                      {domainSkills.length} Technologies
+                    <span className="shrink-0 font-mono text-[11px] text-slate-500">
+                      {domainSkills.length}
                     </span>
                   </div>
 
-                  {/* Domain Tech Logo Grid */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-4">
+                  {/* Official Logo Tile Grid */}
+                  <div
+                    className={`grid gap-3 ${
+                      isSingle
+                        ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
+                        : domain.gridClass
+                    }`}
+                  >
                     {domainSkills.map((skill, si) => (
                       <motion.div
-                        key={skill.name}
-                        initial={{ opacity: 0, y: 10 }}
+                        key={`${domain.key}-${skill.name}`}
+                        initial={
+                          shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }
+                        }
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.25, delay: si * 0.02 }}
-                        whileHover={{ y: -3, scale: 1.02 }}
-                        className="group/item relative flex flex-col items-center justify-center p-4 rounded-xl border border-white/5 bg-ink-900/70 hover:border-accent/40 hover:bg-ink-900/95 hover:shadow-lg hover:shadow-accent/10 transition-all duration-300 cursor-default"
-                        itemProp="itemListElement"
-                        itemScope
-                        itemType="https://schema.org/Thing"
+                        viewport={{ once: true, amount: "some" }}
+                        whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                        transition={{
+                          duration: shouldReduceMotion ? 0.14 : 0.28,
+                          delay: shouldReduceMotion ? 0 : Math.min(si * 0.03, 0.24),
+                          ease: EASE_OUT,
+                        }}
+                        className="group/tile relative flex flex-col items-center justify-center rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-5 text-center transition-colors duration-200 hover:border-accent/40 hover:bg-white/[0.045] hover:shadow-lg hover:shadow-accent/[0.08]"
                       >
-                        <div className="transition-transform duration-300 group-hover/item:scale-110 flex items-center justify-center h-11 w-11">
-                          <TechIcon name={skill.icon || skill.name} size={34} />
+                        <div className="flex h-10 w-10 items-center justify-center transition-transform duration-200 group-hover/tile:scale-105">
+                          <TechIcon name={skill.icon || skill.name} size={36} />
                         </div>
-                        <span
-                          itemProp="name"
-                          className="mt-2.5 text-xs font-semibold text-slate-200 group-hover/item:text-white text-center tracking-tight leading-snug transition-colors"
-                        >
+
+                        <span className="mt-3 text-xs font-medium tracking-tight text-slate-200 transition-colors group-hover/tile:text-white">
                           {skill.name}
                         </span>
+
+                        {/* Subtle caption revealed smoothly on hover */}
                         {skill.badge && (
-                          <span className="mt-1 text-[10px] text-accent/80 font-mono tracking-tight text-center">
+                          <span className="mt-1 h-3.5 max-w-full truncate font-mono text-[9.5px] text-accent/90 opacity-0 transition-opacity duration-200 group-hover/tile:opacity-100">
                             {skill.badge}
                           </span>
                         )}
@@ -209,7 +227,7 @@ export function Skills() {
               );
             })}
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

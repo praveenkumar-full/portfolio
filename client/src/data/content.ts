@@ -3,13 +3,12 @@ import type { FAQItem, Project, ServiceItem, Skill, SocialLink, TimelineItem } f
 export const profile = {
   name: "Praveen Kumar C",
   location: "Tiruchirappalli, Tamil Nadu, India",
-  role: "Full Stack Developer & Generative AI Engineer",
+  role: "Full Stack & AI Developer",
   taglines: [
-    "Full Stack Developer",
-    "Generative AI & Agent Engineer",
-    "FastAPI & Spring Boot Architect",
-    "Multi-Tenant SaaS Engineer",
-    "React.js & Next.js Developer"
+    "SaaS Product Engineer",
+    "CRM Platform Architect",
+    "Website Design & UI",
+    "Full Stack & AI Developer",
   ],
   email: "djpraveenkumar5@gmail.com",
   phone: "+91 8903164053",
@@ -18,248 +17,348 @@ export const profile = {
   logo: "/images/logo.png",
   heroImage: "/images/profile-headshot.png",
   about: [
-    "Full Stack Developer & Generative AI Engineer at Senchola Technology Solutions in Tiruchirappalli, Tamil Nadu, engineering production web applications, autonomous AI agents, enterprise multi-tenant SaaS products, and high-concurrency microservices.",
-    "Proven expertise architecting Retrieval-Augmented Generation (RAG) pipelines, LangChain and LangGraph agentic workflows, LLM API integrations, and scalable RESTful backends using Python, FastAPI, Java, Spring Boot, and Node.js.",
-    "Extensive experience engineering high-performance frontend interfaces with React.js, Next.js, TypeScript, and Tailwind CSS, complemented by enterprise relational persistence across PostgreSQL and MySQL, vector database indexing, Redis caching, and Docker containerization."
+    "Full Stack & AI Developer at Senchola Technology Solutions in Tiruchirappalli, building multi-tenant SaaS products, custom CRM platforms, and high-converting business websites. I turn complex product specs into fast, reliable software with clean UI and scalable backends.",
+    "Across React, Next.js, Python/FastAPI, Java/Spring Boot, WordPress, and Generative AI workflows, I focus on shipping maintainable systems—from WhatsApp CRM automation to polished brand portals.",
   ],
 };
 
 export const coursework = [
-  "Generative AI & LLMs",
-  "AI Agents (LangChain & LangGraph)",
-  "RAG & Vector Databases",
-  "FastAPI & Python Microservices",
-  "Java & Spring Boot 3",
-  "B2B SaaS Engineering",
-  "Multi-Tenant Architecture",
-  "React.js & Next.js 14",
-  "PostgreSQL & MySQL Systems",
-  "Docker Containerization & Linux",
-  "RESTful APIs & OpenAPI 3.0",
-  "Software Testing & QA"
+  "B2B SaaS Products",
+  "CRM Engineering",
+  "Website Design & UI",
+  "Generative AI & RAG",
+  "Microservices & APIs",
+  "Cloud & DevOps",
 ];
 
 export const skills: Skill[] = [
-  // 1. Artificial Intelligence & Generative AI (ai)
-  { name: "Generative AI", icon: "generative", category: "ai", badge: "GenAI & LLMs" },
-  { name: "Large Language Models (LLMs)", icon: "llm", category: "ai", badge: "Transformer Models" },
-  { name: "LangChain", icon: "langchain", category: "ai", badge: "Agent Framework" },
-  { name: "LangGraph", icon: "langgraph", category: "ai", badge: "Stateful Workflows" },
-  { name: "AI Agent Development", icon: "agent", category: "ai", badge: "Autonomous Systems" },
-  { name: "Retrieval-Augmented Generation (RAG)", icon: "rag", category: "ai", badge: "Knowledge Retrieval" },
-  { name: "Prompt Engineering", icon: "prompt", category: "ai", badge: "Few-Shot & ReAct" },
-  { name: "Text Embeddings", icon: "embedding", category: "ai", badge: "Semantic Vectors" },
-  { name: "Semantic Search", icon: "semantic", category: "ai", badge: "Contextual Querying" },
-  { name: "Vector Databases", icon: "vector", category: "ai", badge: "ChromaDB & Pinecone" },
-  { name: "Function Calling / Tool Calling", icon: "function", category: "ai", badge: "Tool Execution" },
-  { name: "Structured Outputs", icon: "structured", category: "ai", badge: "Pydantic & JSON" },
-  { name: "LLM API Integration", icon: "llmapi", category: "ai", badge: "OpenAI & Anthropic" },
-  { name: "AI Chatbot Development", icon: "chatbot", category: "ai", badge: "Conversational UI" },
-  { name: "Workflow Automation", icon: "workflow", category: "ai", badge: "Event-Driven" },
-  { name: "Document Processing", icon: "document", category: "ai", badge: "Parser & Chunking" },
-
-  // 2. Backend Development & APIs (backend)
-  { name: "Python", icon: "python", category: "backend", badge: "Core Language" },
-  { name: "FastAPI", icon: "fastapi", category: "backend", badge: "High-Perf Async" },
-  { name: "Java", icon: "java", category: "backend", badge: "OOP & Enterprise" },
-  { name: "Spring Boot", icon: "spring", category: "backend", badge: "Microservices" },
-  { name: "REST API Development", icon: "rest", category: "backend", badge: "HTTP & OpenAPI" },
-  { name: "API Integration", icon: "apiintegration", category: "backend", badge: "Cloud & Webhooks" },
-  { name: "Node.js", icon: "node", category: "backend", badge: "V8 Runtime" },
-  { name: "Express.js", icon: "express", category: "backend", badge: "Middleware Engine" },
-
-  // 3. Frontend & Web Engineering (frontend)
-  { name: "React.js", icon: "react", category: "frontend", badge: "Component UI" },
-  { name: "Next.js", icon: "next", category: "frontend", badge: "SSR & Full-Stack" },
+  // Frontend & Web (8)
+  { name: "React", icon: "react", category: "frontend", badge: "Component UI" },
+  { name: "Next.js", icon: "next", category: "frontend", badge: "App Router & SSR" },
   { name: "TypeScript", icon: "typescript", category: "frontend", badge: "Type Safety" },
-  { name: "JavaScript (ES6+)", icon: "javascript", category: "frontend", badge: "Modern Web" },
-  { name: "Tailwind CSS", icon: "tailwind", category: "frontend", badge: "Utility Styling" },
-  { name: "HTML5 & Web Standards", icon: "html", category: "frontend", badge: "Semantic Markup" },
-  { name: "WordPress", icon: "wordpress", category: "frontend", badge: "CMS Architecture" },
-  { name: "Elementor", icon: "elementor", category: "frontend", badge: "Visual Design" },
+  { name: "JavaScript", icon: "javascript", category: "frontend", badge: "ES6+ Runtime" },
+  { name: "Tailwind CSS", icon: "tailwind", category: "frontend", badge: "Design Systems" },
+  { name: "HTML5", icon: "html", category: "frontend", badge: "Semantic Web" },
+  { name: "WordPress", icon: "wordpress", category: "frontend", badge: "Custom CMS" },
+  { name: "Elementor", icon: "elementor", category: "frontend", badge: "Page Builder" },
 
-  // 4. Databases & Data Storage (database)
-  { name: "PostgreSQL", icon: "postgres", category: "database", badge: "Advanced Relational" },
-  { name: "MySQL", icon: "mysql", category: "database", badge: "RDBMS & Indexing" },
-  { name: "Vector Databases", icon: "vector", category: "database", badge: "Vector Embeddings" },
-  { name: "MongoDB", icon: "mongo", category: "database", badge: "Document Store" },
-  { name: "Redis", icon: "redis", category: "database", badge: "In-Memory & Cache" },
-  { name: "SQL", icon: "sql", category: "database", badge: "Query Optimization" },
+  // Backend & APIs (6)
+  { name: "Python", icon: "python", category: "backend", badge: "AI & Services" },
+  { name: "FastAPI", icon: "fastapi", category: "backend", badge: "Async REST APIs" },
+  { name: "Java", icon: "java", category: "backend", badge: "Enterprise OOP" },
+  { name: "Spring Boot", icon: "spring", category: "backend", badge: "Microservices" },
+  { name: "Node.js", icon: "node", category: "backend", badge: "Event-Driven" },
+  { name: "Express.js", icon: "express", category: "backend", badge: "API Middleware" },
 
-  // 5. Tools, DevOps & Cloud Technologies (tools)
-  { name: "Git & GitHub", icon: "github", category: "tools", badge: "Version Control" },
+  // AI & Agents (6)
+  { name: "Generative AI", icon: "generative", category: "ai", badge: "Applied GenAI" },
+  { name: "LLMs", icon: "llm", category: "ai", badge: "API & Tool Use" },
+  { name: "LangChain", icon: "langchain", category: "ai", badge: "Agent Pipelines" },
+  { name: "LangGraph", icon: "langgraph", category: "ai", badge: "Stateful Graphs" },
+  { name: "RAG", icon: "rag", category: "ai", badge: "Grounded Search" },
+  { name: "Prompt Engineering", icon: "prompt", category: "ai", badge: "Structured JSON" },
+
+  // Databases & Cache (6)
+  { name: "PostgreSQL", icon: "postgres", category: "database", badge: "Relational DB" },
+  { name: "MySQL", icon: "mysql", category: "database", badge: "Multi-Tenant SQL" },
+  { name: "MongoDB", icon: "mongo", category: "database", badge: "Document & ACID" },
+  { name: "Redis", icon: "redis", category: "database", badge: "Cache & Queues" },
+  { name: "Vector DBs", icon: "vector", category: "database", badge: "Semantic Index" },
+  { name: "SQL", icon: "sql", category: "database", badge: "Query Tuning" },
+
+  // Tools & Cloud (6)
+  { name: "Git", icon: "git", category: "tools", badge: "Branch Workflows" },
+  { name: "GitHub", icon: "github", category: "tools", badge: "Repos & Actions" },
   { name: "Docker", icon: "docker", category: "tools", badge: "Containers" },
-  { name: "Linux", icon: "linux", category: "tools", badge: "OS & Shell Scripting" },
-  { name: "Cloud Deployment", icon: "cloud", category: "tools", badge: "CI/CD & Cloud" },
-  { name: "API Testing", icon: "testing", category: "tools", badge: "Automated QA" },
-  { name: "Postman", icon: "postman", category: "tools", badge: "API Testing Suite" },
-  { name: "Vercel", icon: "vercel", category: "tools", badge: "Edge Deployments" },
-];
-
-export const experience: TimelineItem[] = [
-  {
-    id: "senchola-fullstack",
-    title: "Full Stack Developer & AI Engineer — SaaS & Web Solutions",
-    subtitle: "Senchola Technology Solutions · Tiruchirappalli, Tamil Nadu, India",
-    period: "Aug 2026 – Present",
-    description:
-      "Working as a Full Stack Developer & AI Engineer architecting scalable B2B SaaS products, enterprise WhatsApp CRM platforms, autonomous AI agent pipelines, and high-performance client websites. Lead full-stack engineering across Python/FastAPI, Java/Spring Boot, React.js, and Next.js. Engineer multi-tenant databases with PostgreSQL and MySQL, implement RAG systems and LLM integrations, and maintain production infrastructure with Docker, Linux, and proactive IT troubleshooting.",
-    tags: [
-      "Generative AI & LLMs",
-      "LangChain & LangGraph",
-      "FastAPI & Python",
-      "B2B SaaS Engineering",
-      "WhatsApp CRM (wacrm)",
-      "Java & Spring Boot",
-      "React.js & Next.js",
-      "PostgreSQL & MySQL",
-      "Docker & Linux",
-      "REST APIs & Webhooks",
-      "IT Support & Maintenance",
-    ],
-  },
-  {
-    id: "process-associate",
-    title: "Process Associate – E-Pub Developer & Data Annotator",
-    subtitle: "Tamil Nadu, India",
-    period: "Jul 2024 – Jun 2025",
-    description:
-      "Specialized in digital publishing workflows, XML/HTML DOM structural validation, and supervised machine learning dataset annotation. Ensured rigorous compliance with global publishing accessibility standards (WCAG, EPUB3) and verified training dataset integrity for downstream NLP models.",
-    tags: ["E-Pub3", "XML Schema", "HTML5 DOM", "Data Annotation", "Quality Assurance", "Regex Validation"],
-  },
-  {
-    id: "mookambigai-college",
-    title: "B.Tech in Information Technology",
-    subtitle: "Mookambigai College of Engineering · Tamil Nadu, India",
-    period: "2020 – 2024",
-    description:
-      "Graduated with a CGPA of 7.09. Rigorous coursework encompassing Data Structures & Algorithms, Object-Oriented Programming (Java/Python), Database Management Systems (SQL), Operating Systems, Computer Networks, and Cloud Computing.",
-    tags: ["Data Structures", "OOP (Java)", "DBMS (SQL)", "Operating Systems", "Computer Networks", "Software Engineering"],
-  },
+  { name: "Linux", icon: "linux", category: "tools", badge: "Server Ops" },
+  { name: "Postman", icon: "postman", category: "tools", badge: "API QA" },
+  { name: "Vercel", icon: "vercel", category: "tools", badge: "Edge Deploy" },
 ];
 
 export const projects: Project[] = [
   {
     id: "wacrm-whatsapp",
-    title: "wacrm — Enterprise WhatsApp CRM Platform",
-    category: "multi-tenant",
+    title: "wacrm — WhatsApp Business CRM",
+    tagline: "Multi-agent inbox, Kanban sales pipeline, and broadcast engine.",
+    role: "Full Stack Developer",
+    category: "crm",
+    preview: "wacrm",
     description:
-      "Engineered an enterprise WhatsApp CRM platform powering centralized business conversations, multi-agent shared inboxes, automated customer journeys, and high-throughput broadcast campaigns. Built with Spring Boot microservices, Java, React.js, and Meta WhatsApp Business Cloud APIs, featuring granular role-based access control (RBAC), Kanban sales pipelines, automated webhook event listeners, and MySQL multi-tenant relational persistence.",
+      "Commercial WhatsApp Business CRM uniting shared multi-agent inboxes, Kanban deal stages, and template broadcasts on Meta Cloud API webhooks.",
     icon: "layers",
-    tags: ["WhatsApp Business API", "Java", "Spring Boot", "React.js", "MySQL", "Multi-Tenant", "Webhooks", "REST APIs"],
+    tags: ["Java", "Spring Boot", "React", "MySQL", "WhatsApp API"],
+    deliverables: ["Shared Inbox UI", "Kanban Pipeline", "Webhook Ingestion"],
     featured: true,
     metrics: [
-      { label: "Platform", value: "WhatsApp CRM" },
-      { label: "Architecture", value: "Multi-Agent Inbox" },
-      { label: "Backend", value: "Spring Boot Microservices" },
-      { label: "Pipeline", value: "Kanban Sales CRM" },
+      { label: "Inbox", value: "Multi-Agent" },
+      { label: "Isolation", value: "Multi-Tenant" },
+      { label: "Integration", value: "HMAC Webhooks" },
     ],
     architectureHighlights: [
-      "Integrated Meta WhatsApp Business Cloud API webhooks with HMAC-SHA256 signature verification for instant message ingestion",
-      "Architected multi-agent shared inbox with automated ticket routing, tag management, and custom quick-reply templates",
-      "Engineered Kanban-style sales pipeline with drag-and-drop opportunity stage progression and audit logging",
-      "Implemented broadcast campaign dispatch engine supporting personalized message templates and delivery telemetry",
-      "Designed tenant-isolated MySQL database schema preventing cross-tenant data leakage across client organizations",
+      "Verified Meta Cloud API webhooks with HMAC-SHA256 for real-time message sync.",
+      "Built drag-and-drop Kanban deal pipeline with quick replies and ticket routing.",
+      "Designed tenant-isolated MySQL schemas with role-based access control.",
     ],
     links: [
-      { label: "GitHub Repository", href: "https://github.com/Praveenkumarc20/praveen-port" },
+      { label: "GitHub", href: "https://github.com/Praveenkumarc20/praveen-port" },
+    ],
+  },
+  {
+    id: "nexusforce-saas",
+    title: "NexusForce AI — Multi-Tenant B2B SaaS",
+    tagline: "ACID-safe operations engine with async workers and live radar.",
+    role: "Backend & SaaS Architect",
+    category: "saas",
+    preview: "saas",
+    description:
+      "High-concurrency B2B SaaS platform combining MongoDB ACID transactions, BullMQ/Redis async queues, and a real-time Socket.io operations radar.",
+    icon: "cpu",
+    tags: ["Node.js", "React", "Redis", "MongoDB", "Docker"],
+    deliverables: ["Async Worker Queue", "Live Telemetry Radar", "Rate Limiting"],
+    featured: true,
+    metrics: [
+      { label: "API Latency", value: "<50ms" },
+      { label: "Queues", value: "BullMQ + Redis" },
+      { label: "Integrity", value: "ACID Sessions" },
+    ],
+    architectureHighlights: [
+      "MongoDB ACID transactions prevent inventory race conditions during traffic spikes.",
+      "BullMQ and Redis workers offload PDF invoicing and email delivery off the main thread.",
+      "Redis sliding-window rate limiting protects APIs alongside Docker Compose deployment.",
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/Praveenkumarc20/praveen-port" },
     ],
   },
   {
     id: "verna-construction",
-    title: "Verna Construction Corporate Portal",
+    title: "Verna Construction — Brand Website",
+    tagline: "Editorial construction portal in deep forest green and warm cream.",
+    role: "Web Designer & Developer",
     category: "web-design",
+    preview: "verna",
     description:
-      "Designed and developed a responsive corporate web portal for Verna Construction featuring customized Astra theme architecture, Elementor page hierarchies, and ElementsKit UI components. Built with brand identity standards (deep green #004741 and cream #F0EDE4), transparent header navigation, custom CSS layout refinements, and Contact Form 7 integration for customer inquiries.",
+      "Responsive corporate website built with WordPress, Astra, and Elementor featuring the #004741 & #F0EDE4 brand palette, transparent header, and Contact Form 7.",
     icon: "globe",
-    tags: ["WordPress", "Elementor", "Astra Theme", "ElementsKit", "Custom CSS", "Responsive Design", "UI/UX", "Contact Form 7"],
+    tags: ["WordPress", "Elementor", "Astra", "Custom CSS", "Contact Form 7"],
+    deliverables: ["Brand UI System", "Transparent Header", "Lead Capture"],
     featured: true,
     metrics: [
       { label: "Platform", value: "WordPress CMS" },
-      { label: "Design System", value: "Elementor + Astra" },
-      { label: "Styling", value: "Custom CSS & UI/UX" },
-      { label: "Lead Gen", value: "Contact Form 7" },
+      { label: "Palette", value: "#004741 / #F0EDE4" },
+      { label: "Forms", value: "Contact Form 7" },
     ],
     architectureHighlights: [
-      "Customized Astra theme and ElementsKit transparent header navigation with sticky scroll transitions",
-      "Engineered responsive multi-section page layouts with Elementor maintaining visual hierarchy",
-      "Developed custom CSS overrides for brand typography, spacing, and two-tone color palette (#004741 & #F0EDE4)",
-      "Configured Contact Form 7 with server-side validation and automated email notification dispatch",
-      "Optimized mobile responsiveness and cross-browser rendering across desktop, tablet, and mobile breakpoints",
+      "Customized Astra and ElementsKit transparent header with smooth sticky scroll states.",
+      "Crafted custom CSS refinements for typography, spacing, and mobile breakpoints.",
+      "Integrated validated Contact Form 7 inquiry flows with automated email routing.",
     ],
     links: [
-      { label: "GitHub Repository", href: "https://github.com/Praveenkumarc20/praveen-port" },
+      { label: "GitHub", href: "https://github.com/Praveenkumarc20/praveen-port" },
     ],
   },
   {
-    id: "nexusforce-ai",
-    title: "NexusForce AI — Multi-Tenant Operations Engine",
-    category: "multi-tenant",
+    id: "trichypreneurs-web",
+    title: "Trichypreneurs — Business Community Portal",
+    tagline: "Clean, structured web presence for regional entrepreneurs.",
+    role: "UI & WordPress Developer",
+    category: "web-design",
+    preview: "trichy",
     description:
-      "Architected an enterprise-grade multi-tenant B2B operations engine featuring MongoDB ACID transactions and session locking to prevent inventory race conditions during high-concurrency order spikes. Integrated BullMQ with Upstash Redis worker threads to asynchronously process PDF invoices and dispatch email notifications (<50ms latencies). Designed a real-time Socket.io Operations Radar, implemented Redis sliding-window rate limiting for DDoS protection, and deployed via Docker Compose on Render and Vercel.",
-    icon: "layers",
-    tags: ["Node.js", "Express", "React", "Redis", "BullMQ", "MongoDB", "Socket.io", "Docker"],
+      "Modern responsive community portal featuring refined UI customization, intuitive navigation hierarchy, and mobile-first content architecture.",
+    icon: "map",
+    tags: ["WordPress", "UI Design", "Responsive", "Custom CSS"],
+    deliverables: ["Information Architecture", "UI Customization", "Mobile Layout"],
     featured: true,
     metrics: [
-      { label: "API Latency", value: "<50ms" },
-      { label: "Architecture", value: "Multi-Tenant" },
-      { label: "Event Queue", value: "BullMQ + Redis" },
-      { label: "Deployment", value: "Docker Compose" },
+      { label: "Focus", value: "UX & Navigation" },
+      { label: "Layout", value: "Mobile-First" },
+      { label: "CMS", value: "Editable Portal" },
     ],
     architectureHighlights: [
-      "MongoDB ACID Transactions & Session Locking prevent inventory race conditions during concurrency spikes",
-      "BullMQ + Upstash Redis async worker threads offload heavy PDF generation & email processing",
-      "Redis sliding-window rate-limiting shields APIs against DDoS attacks",
-      "Socket.io real-time Operations Radar streams live telemetry to executive dashboards",
+      "Streamlined multi-page navigation so members reach events and listings in fewer clicks.",
+      "Refined component spacing, contrast, and typography across desktop and mobile screens.",
+      "Structured reusable page blocks for fast non-technical content updates.",
     ],
     links: [
-      { label: "GitHub Repository", href: "https://github.com/Praveenkumarc20/praveen-port" },
+      { label: "GitHub", href: "https://github.com/Praveenkumarc20/praveen-port" },
+    ],
+  },
+  {
+    id: "custom-crm",
+    title: "Custom Business CRM",
+    tagline: "Tailored lead workflows, customer records, and backend sync.",
+    role: "Full Stack Developer",
+    category: "crm",
+    preview: "custom-crm",
+    description:
+      "Bespoke internal CRM automating follow-up workflows, centralized client records, and structured relational reporting across teams.",
+    icon: "layers",
+    tags: ["React", "Spring Boot", "PostgreSQL", "REST APIs"],
+    deliverables: ["Workflow Automation", "Client Records", "REST Backend"],
+    featured: false,
+    metrics: [
+      { label: "Workflows", value: "Automated" },
+      { label: "Storage", value: "Relational DB" },
+      { label: "Access", value: "Role-Based" },
+    ],
+    architectureHighlights: [
+      "Centralized lead lifecycle tracking from initial inquiry through conversion.",
+      "Built RESTful backend endpoints with clean validation and audit-friendly schema.",
+      "Designed fast filterable tables for daily sales and support operations.",
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/Praveenkumarc20/praveen-port" },
     ],
   },
   {
     id: "blockchain-counterfeit",
-    title: "Blockchain Counterfeit Product Detection System",
-    category: "blockchain",
+    title: "Counterfeit Detection Platform",
+    tagline: "Tamper-proof supply-chain product verification via smart contracts.",
+    role: "Backend Developer",
+    category: "saas",
+    preview: "blockchain",
     description:
-      "Developed a decentralized supply chain web solution leveraging Blockchain technology to verify product authenticity for online and offline retail sales. Created REST APIs for secure transaction recording and smart contract execution, ensuring complete data immutability and transparency.",
+      "Supply-chain verification platform pairing Spring Boot REST APIs with smart contracts for immutable product authenticity checks.",
     icon: "shield",
-    tags: ["Java", "Spring Boot", "Blockchain", "Smart Contracts", "SQL", "REST APIs"],
-    featured: true,
+    tags: ["Java", "Spring Boot", "Smart Contracts", "SQL"],
+    deliverables: ["Verification API", "Ledger Integration", "Retail Lookup"],
+    featured: false,
     metrics: [
-      { label: "Security", value: "Immutable Ledger" },
-      { label: "Backend", value: "Spring Boot Microservices" },
-      { label: "Data Integrity", value: "100% Verified" },
+      { label: "Ledger", value: "Immutable" },
+      { label: "Backend", value: "Spring Boot" },
+      { label: "Trust", value: "End-to-End" },
     ],
     architectureHighlights: [
-      "Decentralized ledger consensus verifies product provenance from manufacturer to consumer",
-      "Spring Boot RESTful microservices interact with smart contracts for instant validation",
-      "Tamper-proof cryptographic hashes prevent counterfeit item injection into retail channels",
+      "Recorded cryptographic product hashes on-chain from manufacturer to retail point.",
+      "Exposed Spring Boot endpoints for instant QR/serial authenticity validation.",
+      "Prevented duplicate or tampered entries across distribution stages.",
     ],
     links: [
-      { label: "GitHub Repository", href: "https://github.com/Praveenkumarc20/praveen-port" },
+      { label: "GitHub", href: "https://github.com/Praveenkumarc20/praveen-port" },
     ],
   },
   {
-    id: "natural-disaster-analysis",
-    title: "AI-Based Natural Disaster Intensity Analysis",
+    id: "disaster-ai",
+    title: "Disaster Intensity AI Analytics",
+    tagline: "ML severity classification paired with live telemetry charts.",
+    role: "AI & Frontend Developer",
     category: "ai",
+    preview: "disaster",
     description:
-      "Built a predictive web application analyzing environmental sensor telemetry to classify natural disaster severity using machine learning models. Created interactive real-time visual dashboards for environmental risk assessment and reporting.",
+      "Predictive analytics web app classifying environmental disaster severity from sensor telemetry using Python ML models and live dashboards.",
     icon: "activity",
-    tags: ["Python", "AI/ML", "React.js", "Telemetry", "Interactive Dashboards"],
+    tags: ["Python", "AI/ML", "React", "Telemetry"],
+    deliverables: ["ML Classifier", "Live Dashboard", "Risk Alerts"],
+    featured: false,
     metrics: [
-      { label: "ML Model", value: "Predictive Analytics" },
-      { label: "Data Feed", value: "Sensor Telemetry" },
-      { label: "Visualization", value: "Real-time Charts" },
+      { label: "Engine", value: "Python ML" },
+      { label: "Input", value: "Sensor Feeds" },
+      { label: "UI", value: "Live Charts" },
     ],
     architectureHighlights: [
-      "Processes real-time environmental telemetry feeds to evaluate disaster risk vectors",
-      "Machine learning classification model categorizes severity intensity levels automatically",
-      "React.js dashboard displays geospatial charts and early warning notifications",
+      "Ingested environmental telemetry feeds to score real-time disaster intensity.",
+      "Trained ML classification models to categorize risk thresholds automatically.",
+      "Visualized severity trends and warning states inside a responsive React dashboard.",
     ],
     links: [
-      { label: "GitHub Repository", href: "https://github.com/Praveenkumarc20/praveen-port" },
+      { label: "GitHub", href: "https://github.com/Praveenkumarc20/praveen-port" },
     ],
+  },
+];
+
+export const services: ServiceItem[] = [
+  {
+    id: "saas-engineering",
+    title: "SaaS Product Engineering",
+    description:
+      "End-to-end multi-tenant B2B web products with crisp UI, clean APIs, and production-ready architecture.",
+    tags: ["Multi-Tenant", "React & Next.js", "PostgreSQL"],
+    icon: "layers",
+  },
+  {
+    id: "crm-platforms",
+    title: "CRM Platforms & Automation",
+    description:
+      "Custom business CRMs and WhatsApp shared inboxes featuring Kanban pipelines, webhooks, and workflow automation.",
+    tags: ["WhatsApp API", "Pipelines", "Webhooks"],
+    icon: "cpu",
+  },
+  {
+    id: "website-design",
+    title: "Website Design & WordPress",
+    description:
+      "Fast, mobile-first corporate websites and brand portals crafted with custom CSS, Elementor, and modern UI systems.",
+    tags: ["WordPress", "Elementor", "Responsive UI"],
+    icon: "globe",
+  },
+  {
+    id: "ai-backend",
+    title: "AI Agents & Backend APIs",
+    description:
+      "RAG pipelines, LangChain/LangGraph workflows, and resilient REST microservices built with FastAPI and Spring Boot.",
+    tags: ["RAG & LLMs", "FastAPI", "Spring Boot"],
+    icon: "code",
+  },
+];
+
+export const experience: TimelineItem[] = [
+  {
+    id: "senchola-fullstack",
+    title: "Full Stack Developer & AI Engineer",
+    subtitle: "Senchola Technology Solutions · Tiruchirappalli, Tamil Nadu",
+    period: "Aug 2026 – Present",
+    description:
+      "Building SaaS products, wacrm WhatsApp CRM, custom business CRMs, and client websites including Verna Construction and Trichypreneurs. Own frontend/backend delivery, API integrations, databases, and proactive production IT support.",
+    tags: ["SaaS & CRM", "wacrm", "WordPress & UI", "IT Support"],
+  },
+  {
+    id: "process-associate",
+    title: "Process Associate — E-Pub & Data Annotation",
+    subtitle: "Tamil Nadu, India",
+    period: "Jul 2024 – Jun 2025",
+    description:
+      "Delivered EPUB3/XML structural validation and high-accuracy ML dataset annotation, ensuring WCAG accessibility compliance and clean training data for downstream NLP workflows.",
+    tags: ["EPUB3 & XML", "Data Annotation", "QA", "WCAG"],
+  },
+];
+
+export const education: TimelineItem[] = [
+  {
+    id: "btech-it",
+    title: "B.Tech in Information Technology",
+    subtitle: "Mookambigai College of Engineering · Pudukkottai, Tamil Nadu",
+    period: "Aug 2019 – May 2023",
+    description:
+      "Graduated with 7.09 CGPA. Built core foundations in data structures, software engineering, SQL databases, and web development.",
+    tags: ["B.Tech IT", "CGPA 7.09", "DSA", "DBMS"],
+  },
+];
+
+export const faqs: FAQItem[] = [
+  {
+    id: "faq-1",
+    question: "What types of projects do you build?",
+    answer:
+      "I focus on three core tracks: multi-tenant SaaS products, custom CRM platforms (including WhatsApp Business CRMs), and polished corporate websites—backed by FastAPI, Spring Boot, or AI automation where needed.",
+  },
+  {
+    id: "faq-2",
+    question: "Which stack do you recommend for startups and SMBs?",
+    answer:
+      "For custom SaaS and CRMs: React or Next.js on the frontend with FastAPI, Spring Boot, or Node.js and PostgreSQL/MySQL on the backend. For fast, editable brand websites: WordPress, Astra, and Elementor with custom CSS.",
+  },
+  {
+    id: "faq-3",
+    question: "Do you handle AI features like RAG or workflow agents?",
+    answer:
+      "Yes. I build LLM integrations, structured JSON outputs, RAG knowledge search with vector databases, and stateful LangChain/LangGraph agents tailored to real business workflows.",
+  },
+  {
+    id: "faq-4",
+    question: "How can we start a project or role discussion?",
+    answer:
+      "I am open to full-time roles, remote collaborations, and freelance builds. Reach out via email at djpraveenkumar5@gmail.com, call +91 8903164053, or use the contact form below.",
   },
 ];
 
@@ -275,98 +374,11 @@ export const socials: SocialLink[] = [
   { id: "twitter", label: "X / Twitter", href: "https://x.com/DjPraveenKumar5", icon: "twitter" },
 ];
 
-export const services: ServiceItem[] = [
-  {
-    id: "generative-ai-agents",
-    title: "Generative AI & Autonomous AI Agents",
-    description:
-      "Architect and deploy production-grade RAG pipelines, LangChain and LangGraph multi-agent systems, semantic vector search, and LLM API integrations with structured outputs and automated tool calling.",
-    tags: ["Generative AI & LLMs", "LangChain & LangGraph", "RAG & Vector DBs", "Prompt Engineering"],
-    icon: "cpu",
-  },
-  {
-    id: "full-stack-web",
-    title: "Full-Stack Web & SaaS Engineering",
-    description:
-      "Build responsive, high-performance web applications and multi-tenant B2B SaaS products using React.js, Next.js, FastAPI, Java, and Spring Boot with scalable relational and document persistence.",
-    tags: ["React.js & Next.js", "FastAPI & Python", "Java & Spring Boot", "Multi-Tenant Architecture"],
-    icon: "code",
-  },
-  {
-    id: "backend-microservices",
-    title: "Backend APIs & Microservices",
-    description:
-      "Engineer secure, high-concurrency RESTful microservices, event-driven async queues (BullMQ + Redis), WebSocket telemetry, and database optimizations with PostgreSQL and MySQL.",
-    tags: ["FastAPI & Python", "Spring Boot Microservices", "RESTful APIs", "PostgreSQL & MySQL"],
-    icon: "layers",
-  },
-  {
-    id: "websites-support",
-    title: "Corporate Websites & Production Support",
-    description:
-      "Develop responsive business portals using modern frameworks or WordPress/Elementor, paired with proactive debugging, database optimization, and continuous IT support in production environments.",
-    tags: ["WordPress & Elementor", "Responsive UI/UX", "Database Optimization", "IT Support & Maintenance"],
-    icon: "globe",
-  },
-];
-
-export const faqs: FAQItem[] = [
-  {
-    id: "faq-1",
-    question: "01. Who is Praveen Kumar C and where is he located?",
-    answer:
-      "Praveen Kumar C is a Full Stack Developer & Generative AI Engineer based in Tiruchirappalli (Trichy), Tamil Nadu, India. He currently works at Senchola Technology Solutions, specializing in building autonomous AI agents, RAG systems, B2B SaaS products, enterprise WhatsApp CRM platforms, and high-performance microservices.",
-  },
-  {
-    id: "faq-2",
-    question: "02. What AI, Generative AI, and Agentic frameworks do you specialize in?",
-    answer:
-      "Praveen specializes in Generative AI architectures, Large Language Models (LLMs), LangChain, LangGraph stateful multi-agent workflows, Retrieval-Augmented Generation (RAG), vector database indexing (ChromaDB, Pinecone, PGVector), text embeddings, prompt engineering, structured outputs (Pydantic/JSON Schema), and function/tool calling.",
-  },
-  {
-    id: "faq-3",
-    question: "03. What backend frameworks and databases do you develop with?",
-    answer:
-      "For backend systems, Praveen engineers high-performance microservices and RESTful APIs using Python (FastAPI), Java (Spring Boot 3), and Node.js (Express). For data persistence, he works extensively with PostgreSQL, MySQL relational indexing, Vector Databases, MongoDB ACID transactions, and Redis caching.",
-  },
-  {
-    id: "faq-4",
-    question: "04. What frontend technologies and website platforms do you build with?",
-    answer:
-      "Praveen builds modern, responsive client interfaces with React.js, Next.js, TypeScript, JavaScript (ES6+), and Tailwind CSS. He also has proven expertise in corporate CMS website customization using WordPress, Astra Theme, Elementor, and custom CSS.",
-  },
-  {
-    id: "faq-5",
-    question: "05. What is your role at Senchola Technology Solutions?",
-    answer:
-      "At Senchola Technology Solutions in Tiruchirappalli, Praveen contributes as a Full Stack Developer & AI Engineer across multiple commercial systems, including the WhatsApp CRM (wacrm) platform, Verna Construction website, Trichypreneurs portal, custom business CRMs, and proactive production IT maintenance.",
-  },
-  {
-    id: "faq-6",
-    question: "06. Are you available for full-time roles, remote positions, or consulting?",
-    answer:
-      "Yes, Praveen is actively open to full-time engineering opportunities, remote developer roles, and consulting engagements in Full Stack Development, Generative AI engineering, and SaaS backend architecture. Contact him directly via email at djpraveenkumar5@gmail.com or call +91 8903164053.",
-  },
-];
-
-
-export const education: TimelineItem[] = [
-  {
-    id: "btech-it",
-    title: "Bachelor of Technology – Information Technology",
-    subtitle: "Mookambigai College of Engineering · Pudukkottai, Tamil Nadu",
-    period: "Aug 2019 – May 2023",
-    description: "Graduated with CGPA: 7.09. Focused on software engineering, database management systems, web technologies, and decentralized architectures.",
-    tags: ["B.Tech IT", "CGPA: 7.09", "Data Structures", "DBMS (SQL)"],
-  },
-];
-
 export const navLinks = [
   { id: "home", label: "Home" },
   { id: "services", label: "Services" },
-  { id: "skills", label: "Stack" },
   { id: "projects", label: "Work" },
+  { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
-  { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
 ] as const;
