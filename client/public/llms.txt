@@ -1,0 +1,37 @@
+# Praveen Kumar C — Product, Web & Agentic AI Engineer
+
+> Full Stack & AI Engineer based in Tiruchirappalli, Tamil Nadu, India, working at Senchola Technology Solutions. Builds CRM, ERP, SaaS, and HRMS software, custom web apps, corporate websites, and Agentic AI workflows for businesses worldwide.
+
+## Primary Links
+- Portfolio: https://praveenkumar-personalportfolio.netlify.app/
+- GitHub: https://github.com/praveenkumar-full
+- LinkedIn: https://www.linkedin.com/in/praveen-kumar-full-stack-developer
+- Email: djpraveenkumar5@gmail.com
+- Phone / WhatsApp: +91 8903164053
+
+## Services
+- SaaS, ERP & HRMS Platforms (multi-tenant B2B products, inventory/billing modules, role-based workflows)
+- CRM & Workflow Automation (custom CRMs, WhatsApp shared inboxes, Kanban pipelines)
+- Websites & Custom Apps (React, Next.js, Tailwind CSS, WordPress, Astra, Elementor)
+- Agentic AI & Backend APIs (LangChain, LangGraph, RAG, vector databases, FastAPI, Spring Boot)
+
+## Verified Work & Projects
+- wacrm — WhatsApp Business CRM (Senchola · Live Work): Shared inbox, contacts & tags, Kanban pipeline, broadcasts (Java, Spring Boot, React, MySQL)
+- Verna Construction Website (Senchola · Client Website): WordPress, Astra, Elementor, ElementsKit, custom CSS (#004741 & #F0EDE4), Contact Form 7
+- Trichypreneurs Website (Senchola · Web Work): Business community website UI customization, content layout, and navigation
+- Custom Business CRM (Senchola · CRM Work): Customer records, workflow logic, frontend/backend integration, and debugging
+- NexusForce AI — B2B SaaS & ERP (Personal SaaS Build): Multi-tenant operations engine with Node.js, React, Redis, BullMQ, MongoDB ACID transactions, Socket.io, and Docker
+- Counterfeit Product Detection (Academic Project): Blockchain smart contracts with Spring Boot REST APIs and SQL
+- Disaster Intensity AI Analysis (Academic Project): Python ML classification with React telemetry dashboards
+
+## Core Technologies
+- Frontend & Web: React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML5, WordPress, Elementor
+- Backend & APIs: Python, FastAPI, Java, Spring Boot, Node.js, Express.js
+- AI & Agents: Generative AI, LLMs, LangChain, LangGraph, RAG, Prompt Engineering
+- Databases & Cache: PostgreSQL, MySQL, MongoDB, Redis, Vector DBs, SQL
+- Tools & Cloud: Git, GitHub, Docker, Linux, Postman, Vercel
+
+## Location & Availability
+- Base: Tiruchirappalli (Trichy), Tamil Nadu, India (10.7905° N, 78.7047° E)
+- Service Area: Tiruchirappalli, Tamil Nadu, India, and Worldwide (Remote)
+- Availability: Freelance builds, technical consulting, and full-time engineering roles

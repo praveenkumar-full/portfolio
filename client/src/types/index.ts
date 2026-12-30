@@ -23,7 +23,7 @@ export interface Project {
   tags: string[];
   metrics?: { label: string; value: string }[];
   architectureHighlights?: string[];
-  links: {
+  links?: {
     label: string;
     href: string;
   }[];

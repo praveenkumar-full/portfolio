@@ -1,16 +1,30 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /*.pdf$
 
-# Googlebot specific rules
+# Traditional Search Crawlers
 User-agent: Googlebot
 Allow: /
 Allow: /images/
 
-# Bingbot specific rules
 User-agent: Bingbot
 Allow: /
 Allow: /images/
 
-Sitemap: https://praveenkumar.dev/sitemap.xml
+# AI Search & Answer Engines (GEO)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://praveenkumar-personalportfolio.netlify.app/sitemap.xml

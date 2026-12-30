@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { profile } from "@/data/content";
+import { profile, SITE_URL } from "@/data/content";
 
 interface HeadSEOProps {
   title?: string;
@@ -10,9 +10,9 @@ interface HeadSEOProps {
 
 export function HeadSEO({
   title = `${profile.name} | CRM, ERP, SaaS, Web & Agentic AI Engineer`,
-  description = `${profile.name} builds CRM, ERP, SaaS, and HRMS products, modern websites, custom apps, and Agentic AI systems from Tiruchirappalli, Tamil Nadu, India.`,
-  keywords = "Praveen Kumar C, CRM Developer, ERP Developer, SaaS Product Engineer, HRMS Software, Website Design, Custom Apps, Agentic AI Engineer, LangChain, LangGraph, RAG, WhatsApp CRM, wacrm, FastAPI, Spring Boot, React, Next.js, Tiruchirappalli, Tamil Nadu, India",
-  canonicalUrl = "https://praveenkumar.dev/",
+  description = `${profile.name} — Full Stack & AI Engineer in Tiruchirappalli, Tamil Nadu, India. Building CRM, ERP, SaaS, HRMS products, modern websites, custom apps, and Agentic AI systems.`,
+  keywords = "Praveen Kumar C, CRM Developer, ERP Developer, SaaS Engineer, HRMS Software, Website Design, Custom Apps, Agentic AI Engineer, WhatsApp CRM, wacrm, Verna Construction, Trichypreneurs, WordPress Elementor, FastAPI, Spring Boot, React, Next.js, LangChain, LangGraph, RAG, Tiruchirappalli, Tamil Nadu, India",
+  canonicalUrl = SITE_URL,
 }: HeadSEOProps) {
   useEffect(() => {
     document.title = title;
@@ -28,6 +28,7 @@ export function HeadSEO({
     updateMeta("meta[name='keywords']", keywords);
     updateMeta("meta[property='og:title']", title);
     updateMeta("meta[property='og:description']", description);
+    updateMeta("meta[property='og:url']", canonicalUrl);
     updateMeta("meta[name='twitter:title']", title);
     updateMeta("meta[name='twitter:description']", description);
 

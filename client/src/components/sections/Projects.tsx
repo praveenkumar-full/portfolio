@@ -928,23 +928,34 @@ export function Projects() {
                 </div>
 
                 {/* Action Links */}
-                <div className="mt-7 flex flex-wrap items-center justify-end gap-3 border-t border-white/[0.08] pt-5">
+                <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
                   <PremiumButton variant="ghost" size="sm" onClick={closeModal}>
                     Close
                   </PremiumButton>
-                  {selectedProject.links?.map((link) => (
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {selectedProject.links?.map((link) => (
+                      <PremiumButton
+                        key={link.label}
+                        variant="secondary"
+                        size="sm"
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <span>{link.label}</span>
+                        <ExternalLink size={14} />
+                      </PremiumButton>
+                    ))}
                     <PremiumButton
-                      key={link.label}
                       variant="primary"
                       size="sm"
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
+                      href="#contact"
+                      onClick={closeModal}
                     >
-                      <span>{link.label}</span>
-                      <ExternalLink size={14} />
+                      <span>Discuss Similar Project</span>
+                      <ArrowUpRight size={14} />
                     </PremiumButton>
-                  ))}
+                  </div>
                 </div>
               </div>
             </motion.div>
